@@ -1,0 +1,91 @@
+###
+### Server config: IP-Address and port to listen to.
+###
+
+server:
+  # E.g.: 0.0.0.0
+  # ip: 172.26.5.161
+  ip: 0.0.0.0
+  http:
+    # E.g.: ca.adito.local
+    domain: enex1.xyz
+    # E.g.: 8080
+    port: 8080
+  ocsp:
+    # E.g.: ca.adito.local
+    domain: enex1.xyz:8777/adss/ocsp
+    # E.g.: 2560
+    port: 8777
+
+###
+### CA config: Passphrase for CA Key
+###
+datos:
+  emailAddress : certificados@enext.ec
+  notice1: El presente certificado es emitido en base a las políticas de seguridad de Lazzate Cia. Ltda.
+  defaultCARoot: Root-CA1
+  defaultCAIntermediate: Emisor_CA
+
+ca:
+  root:
+    # E.g.: uDaMhCfFVcPJxZgkctKxKE2vYrwYHEnhcp
+    passphrase: lazzate pki 2023 uio
+    # E.g.: 3650
+    days: 10950
+    # E.g.: DE
+    country: EC
+    # E.g.: Bavaria
+    state: PICHINCHA
+    # E.g.: Geisenhausen
+    locality: QUITO
+    # E.g.: ADITO Software GmbH
+    organization: Lazzate Cia. Ltda.
+    # E.g.: Root CA ADITO
+    commonname:  Lazzate Root CA1
+    organizationalUnitName : Ente de Certificacion
+    description : Lazzate Ente de Certificacion Root CA1
+    emailAddress : certificados@enext.ec
+    crl:
+      # E.g.: http://ca.adito.local:8080/public/ca/intermediate/crl
+      url: http://enex1.xyz/crl/lazzateCA1.crl
+      authorityInfoAccess : http://enex1.xyz/root/root
+
+  intermediate: 
+    # E.g.: 4vhsDBWtnTXuUsQEBTSxZRKvAj2dKcn
+    passphrase: cert uio lazzate2024
+    # E.g.: 3650
+    days: 10950
+    # E.g.: DE
+    country: EC
+    # E.g.: Bavaria
+    state: PICHINCHA
+    # E.g.: Geisenhausen
+    locality: QUITO
+    # E.g.: ADITO Software GmbH
+    organization: Lazzate Cia. Ltda.
+    # E.g.: Intermediate CA ADITO
+    commonname: Lazzate Emisor CA1
+    organizationalUnitName : Ente de Certificacion
+    description : Lazzate Emisor CA1
+    ocsp:
+      # E.g.: gpCnCFZuraQYtQaQNWs4apWK2W
+      passphrase: 12345
+      # E.g.: DE
+      country: EC
+      # E.g.: http://ca.adito.local:2560
+      url: http://enex1.xyz:2560/ocsp
+    crl:
+      # E.g.: http://ca.adito.local:8080/public/ca/intermediate/crl
+      url: http://enext1.xyz/crl/lazzateCA1.crl
+      authorityInfoAccess: http://enext1.xyz:8777/adss/ocsp
+      authorityInfoAccess1: http://enext1.xyz/certificados/emisores/ca1.cer
+
+###
+### Settings for end user certificates
+###
+cert:
+  # E.g.: 1
+  lifetime_default: 1
+  # E.g.: 365
+  lifetime_max: 2555
+# sudo nodejs nodepkictl useradd --username cris --password 123456789

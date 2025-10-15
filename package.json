@@ -1,0 +1,39 @@
+{
+  "name": "nodepki",
+  "version": "0.2.0",
+  "description": "NodeJS-based PKI server for x509 certificate management.",
+  "author": "Thomas Leister <thomas.leister@mailbox.org>",
+  "license": "MIT",
+  "keywords": [
+    "x509",
+    "pki",
+    "ca"
+  ],
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"There is no test.\" && exit 0;",
+    "start:pm2": "pm2 start server.js --name nodepki"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThomasLeister/nodepki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ThomasLeister/nodepki/issues"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "axios": "^1.7.9",
+    "body-parser": "1.x",
+    "command-exists": "1.2.x",
+    "express": "4.x",
+    "fancy-log": "1.x",
+    "figlet": "1.2.x",
+    "fs-extra": "2.0.x",
+    "js-yaml": "3.x",
+    "readline-sync": "^1.4.10",
+    "uuid": "3.x",
+    "yargs": "^17.7.2"
+  },
+  "homepage": "https://github.com/ThomasLeister/nodepki#readme"
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=OCSP Proxy Flask Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/mnt/d/DescargasActual/ocsp
+Environment=URL_OCSP=http://enext1.xyz:8777/ocsp
+Environment=PORT=8888
+ExecStart=/mnt/d/DescargasActual/ocsp/venv/bin/python proxy.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
